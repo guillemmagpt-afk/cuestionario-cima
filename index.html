@@ -1,0 +1,898 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<title>Qüestionari CIMA per temes</title>
+<style>
+:root{
+  --bg:#020617;
+  --card:#111827;
+  --card2:#1f2937;
+  --text:#e5e7eb;
+  --muted:#94a3b8;
+  --blue:#0b51de;
+  --green:#22c55e;
+  --red:#ef4444;
+  --border:#334155;
+}
+*{box-sizing:border-box}
+body{
+  font-family:Arial,sans-serif;
+  background:linear-gradient(135deg,#020617,#0f172a);
+  margin:0;
+  padding:24px;
+  color:var(--text);
+  min-height:100vh;
+}
+h1,h2,h3{color:#f8fafc}
+.container{max-width:950px;margin:auto}
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:24px;
+  margin:20px 0;
+  box-shadow:0 10px 30px #0007;
+}
+.small{color:var(--muted);font-size:14px}
+.theme-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:14px;
+  margin-top:20px;
+}
+.theme-btn{
+  background:var(--card2);
+  color:var(--text);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:18px;
+  cursor:pointer;
+  text-align:left;
+  min-height:120px;
+}
+.theme-btn:hover{
+  border-color:var(--blue);
+  background:#263449;
+}
+.theme-btn b{
+  display:block;
+  color:#f8fafc;
+  margin-bottom:8px;
+  font-size:17px;
+}
+.q{
+  font-weight:700;
+  margin-bottom:18px;
+  font-size:20px;
+  line-height:1.4;
+}
+button.opt{
+  display:block;
+  width:100%;
+  text-align:left;
+  margin:10px 0;
+  padding:13px 15px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:var(--card2);
+  color:var(--text);
+  cursor:pointer;
+  font-size:15px;
+}
+button.opt:hover:not(:disabled){
+  background:#263449;
+  border-color:var(--blue);
+}
+button.opt:disabled{
+  cursor:default;
+  opacity:0.95;
+}
+.correct{
+  background:#14532d!important;
+  border-color:var(--green)!important;
+  color:#dcfce7!important;
+}
+.wrong{
+  background:#7f1d1d!important;
+  border-color:var(--red)!important;
+  color:#fee2e2!important;
+}
+.feedback{
+  font-weight:700;
+  margin-top:16px;
+  padding:12px;
+  border-radius:10px;
+  background:#020617;
+}
+#score,#progress{
+  color:#f8fafc;
+  font-weight:700;
+  margin:10px 0;
+}
+#progress{color:var(--muted)}
+.nav{
+  display:flex;
+  gap:10px;
+  margin-top:18px;
+  flex-wrap:wrap;
+}
+.nav button,.main-btn{
+  padding:12px 16px;
+  border-radius:12px;
+  border:1px solid var(--border);
+  background:var(--blue);
+  color:white;
+  font-weight:700;
+  cursor:pointer;
+}
+.nav button:hover:not(:disabled),.main-btn:hover{
+  filter:brightness(1.12);
+}
+.nav button:disabled{
+  background:#334155;
+  color:#94a3b8;
+  cursor:default;
+}
+.secondary{
+  background:#334155!important;
+}
+details{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:18px;
+  margin-top:24px;
+}
+summary{cursor:pointer;color:#f8fafc}
+li{margin:8px 0}
+.hidden{display:none}
+.result{
+  font-size:22px;
+  font-weight:700;
+  color:#f8fafc;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+<h1>Qüestionari interactiu — Ciència dels Materials</h1>
+<p class="small">
+Escull un tema. Cada vegada que comences o reinicies un qüestionari, l’ordre de les preguntes es barreja aleatòriament.
+</p>
+
+<div id="menu" class="card">
+  <h2>Tria un tema</h2>
+  <div id="themeGrid" class="theme-grid"></div>
+</div>
+
+<div id="quizBox" class="hidden">
+  <div class="card">
+    <h2 id="themeTitle"></h2>
+    <div id="score"></div>
+    <div id="progress"></div>
+    <div id="quiz"></div>
+
+    <div class="nav">
+      <button id="prevBtn">← Anterior</button>
+      <button id="nextBtn">Siguiente →</button>
+      <button id="restartBtn">Reiniciar tema</button>
+      <button id="menuBtn" class="secondary">Volver a temas</button>
+    </div>
+  </div>
+</div>
+
+<details>
+<summary><b>Preguntas repetidas o equivalentes detectadas</b></summary>
+<ul>
+<li><b>Al·lotropia:</b> aparecía en varios exámenes como “pot tenir més d’una estructura cristal·lina”, “té diferents estructures cristal·lines...” y “les varietats al·lotròpiques difereixen en...”.</li>
+<li><b>Llautons / latones:</b> Cu-Zn aparecía como llautons y como latones.</li>
+<li><b>Bronzes:</b> Cu-Sn y subgrupo de aleaciones de cobre.</li>
+<li><b>Difusió intersticial:</b> aparecía varias veces como más rápida que por vacantes y asociada a átomos pequeños.</li>
+<li><b>Llei de Fick / gradient de concentració:</b> repetida en preguntas sobre flujo, concentración y posición.</li>
+<li><b>Dislocacions:</b> repetida como defecto lineal y como causa de deformación plástica.</li>
+<li><b>Vora/límit de gra:</b> repetida como defecto superficial y separación entre granos.</li>
+<li><b>Polímer termostable:</b> repetida como no reciclable y degradación al calentar.</li>
+<li><b>Materials compostos:</b> repetida en definición y anisotropía según orientación del refuerzo.</li>
+<li><b>Ceràmiques:</b> repetidas sobre dureza, fragilidad, compresión y alta temperatura de fusión.</li>
+<li><b>Isotropia:</b> repetida como propiedades independientes de la dirección de medida.</li>
+<li><b>Densitat teòrica vs experimental:</b> repetida por presencia de defectos.</li>
+</ul>
+</details>
+</div>
+
+<script>
+const BANK = {
+tema1:{
+title:"Tema 1 — Introducció a la Ciència i Enginyeria de Materials",
+desc:"Conceptos generales: estructura, propiedades, procesado y selección.",
+questions:[
+{q:"La Ciència i Enginyeria dels Materials tracta de relacionar propietats – estructura i:",o:["Duresa.","Processament.","Naturalesa química.","Cap opció és correcta."],c:1},
+{q:"Las propiedades de un material dependen de:",o:["La microestructura y del modo de fabricación utilizado.","La microestructura que tenga.","Los procesos empleados en su fabricación.","Otras propiedades que posea."],c:0},
+{q:"Marca la frase incorrecta:",o:["El cost és una propietat intrínseca del material.","La resistència d’un material depèn del procés de fabricació.","El procés de fabricació pot variar la microestructura d’un material.","Les propietats venen condicionades per la microestructura."],c:0}
+]
+},
+
+tema2:{
+title:"Tema 2 — Tipus de materials",
+desc:"Metalls, ceràmics, polímers, compostos i aliatges.",
+questions:[
+{q:"Un material compòsit és:",o:["Un aliatge.","El que està constituït per materials heterogenis.","El que al patir una deformació elàstica longitudinal no experimenta canvis en les dimensions laterals.","El que està format per diferents materials o elements components que, conjuntament, aconsegueixen unes prestacions superiors a les de qualsevol d’ells."],c:3},
+{q:"Els llautons:",o:["Són aliatges de coure amb zenc.","Són aliatges de coure i estany.","Són aliatges base ferro de baixa resistència.","Son aliatges lleugers."],c:0},
+{q:"Els bronzes:",o:["Son aleaciones base hierro.","Forman un subgrupo de aleaciones de cobre.","Son materiales de baja resistencia a la corrosión.","Son aleaciones ligeras."],c:1},
+{q:"Pel que fa al titani, és cert que:",o:["Fon a menor temperatura que l’alumini.","No presenta al·lotropia.","És menys dens que el magnesi.","És biocompatible."],c:3},
+{q:"Els aliatges d’alumini es fan servir per:",o:["La seva baixa densitat.","La seva elevada resistència específica.","La seva bona resistència a la corrosió.","Totes són correctes."],c:3},
+{q:"És un exemple de material basat en el carboni:",o:["argila","acer","quars","grafè"],c:3},
+{q:"La fibra de vidre és un material:",o:["Ceràmic.","Metàl·lic.","Polimèric.","Compòsit."],c:3},
+{q:"Quina família de materials presenta major duresa?",o:["Ceràmics.","Metalls.","Polímers.","Compostos de matriu polimèrica."],c:0},
+{q:"Pel que fa a les ceràmiques, indiqueu l’opció correcta:",o:["Les seves propietats mecàniques no depenen del grau de porositat.","Són adequades per ser sotmeses a esforços de compressió.","Són dúctils.","Tenen molt bona tenacitat en comparació amb els metalls."],c:1},
+{q:"Les ceràmiques tecnològiques generalment són materials:",o:["De baixa temperatura de fusió, però dures.","Dures i d’alta temperatura de fusió.","D’alta resistència mecànica a tracció.","Cap de les anteriors."],c:1},
+{q:"Quin dels següents atributs NO és de les ceràmiques?:",o:["Enllaç covalent i/o iònic.","Materials sempre cristal·lins.","Baixa ductilitat.","Temperatura de fusió elevada."],c:1},
+{q:"La fragilitat en les ceràmiques és deguda a:",o:["Al tipus d’enllaç entre àtoms o ions.","Al seu baix Mòdul de Young.","Les ceràmiques no són fràgils, son tenaces.","Als electrons lliures dels no metalls de la seva composició."],c:0},
+{q:"Los materiales amorfos:",o:["Presentan orden de corto y largo alcance.","Presentan orden de largo alcance y no presentan orden de corto alcance.","Presentan orden de corto alcance y no presentan orden de largo alcance.","Presentan orden o no."],c:2},
+{q:"La baja densidad de los plásticos es debida a:",o:["La direccionalidad y discreción de los enlaces covalentes.","La baja resistencia mecánica.","La baja masa atómica de los elementos que los forman.","La primera y la tercera de las anteriores."],c:3},
+{q:"La deformació plàstica en els polímers termoplàstics es deu a:",o:["A la ruptura dels enllaços covalents i lliscament entre cadenes.","A la ruptura dels enllaços de Van der Waals i lliscament entre cadenes.","A la ruptura dels ponts d’unió d’àtoms de sofre i lliscament entre cadenes.","Els termoplàstics són materials rígids i no experimenten deformació plàstica."],c:1},
+{q:"Un polímer termostable és aquell que:",o:["S’estova quan s’escalfa.","És reciclable.","Es degrada quan s’escalfa.","Té cadenes enllaçades per forces de Van de Waals."],c:2},
+{q:"La diferencia entre polímero termoplástico y termoestable radica en:",o:["Los segundos son más blandos que los primeros.","Los primeros son reciclables y los segundos no.","Los dos se ablandan al calentarlos, pero los termoplásticos precisa mayor temperatura.","Los termoplásticos tienen mayor grado de cristalinidad."],c:1},
+{q:"De los siguientes materiales indica cual es difícilmente reciclable:",o:["Polímero termoplástico.","Polímero termostable.","Metal puro.","Aleación metálica."],c:1},
+{q:"Direm que un polímer és cristal·lí quan presenta:",o:["Els polímers són sempre amorfes.","Un ordenament dels àtoms a llarg abast.","Empaquetament ordenat de les cadenes polimèriques.","Cel·les amb simetria."],c:2},
+{q:"La densidad de los polímeros:",o:["Disminuye con el empaquetamiento de cadenas.","Aumenta al disminuir el desorden.","No depende del ordenamiento de cadenas.","Aumenta con la ramificación de las cadenas."],c:1},
+{q:"Los elastómeros son materiales que se pueden deformar fácilmente de forma elástica, gracias a:",o:["Un elevado módulo elástico.","Su estructura en forma de cadenas unidas por enlaces de Van der Waals.","Su estructura en forma de cadenas unidas por puentes de unión.","Su estructura en forma de cadenas unidas por enlaces por puente de hidrógeno."],c:2},
+{q:"Els biopolimers són:",o:["Polimers biocompatibles.","Polimers obtinguts de la biomassa.","Polimers biodegradables.","Totes són correctes."],c:1},
+{q:"Señala las propiedades que corresponden al aluminio: 1) frágil, 2) opaco, 3) deformable, 4) resistente a corrosión",o:["1, 3","1, 2, 3","2, 3, 4","1, 2, 3, 4"],c:2},
+{q:"¿Qué familia de materiales presenta mayores resistencias a tracción?:",o:["Cerámicos.","Polímeros.","Metales.","Compuestos de matriz polimérica."],c:2}
+]
+},
+
+tema3:{
+title:"Tema 3 — Estructura cristal·lina, defectes i difusió",
+desc:"Cristalografía, defectos, al·lotropia, difracción y difusión.",
+questions:[
+{q:"Senyala quin d’aquests defectes és linear:",o:["Dislocació.","Impuresa.","Vacant.","Macla."],c:0},
+{q:"Les dislocacions: (marqueu la resposta incorrecta)",o:["Son defectes volumètrics de la xarxa cristal·lina.","Son defectes que es desplacen quan el material és sotmés a esforços.","Son la clau per explicar la deformació plàstica dels metalls.","Son de escala atòmica."],c:0},
+{q:"L’existència de dislocacions afecta a:",o:["Propietats mecàniques.","Temperatura de fusió.","A la rugositat superficial.","No afecta a cap propietat del material."],c:0},
+{q:"Els elements d’aliatge:",o:["Distorsionen la xarxa cristal·lina.","S’afegeixen per eliminar defectes puntuals.","Han de complir les regles de Hume-Rothery.","Sempre son metàl·lics."],c:0},
+{q:"Un material es al·lotròpic quan:",o:["Té els àtoms distribuïts de forma aleatòria.","Té un cert nombre de neutrons al nucli dels seus àtoms, que pot variar.","Les propietats no depenen de la direcció de mesura.","Té diferents estructures cristal·lines estables a diferents temperatures."],c:3},
+{q:"Les varietats al·lotròpiques difereixen en:",o:["Número atòmic.","Massa atòmica.","Estructura cristal·lina.","Mida dels àtoms."],c:2},
+{q:"Els sòlids monocristal·lins:",o:["Són aquells en que l'estructura cristal·lina s'estén sense interrupcions al llarg de tot el sòlid.","Ho són la majoria dels metalls.","Són aquells constituïts per un únic tipus d'àtoms.","No presenten un ordre cristal·lí."],c:0},
+{q:"Un ceràmic cristal·lí:",o:["Presenta una retícula espacial constituïda per la repetició de la cel·la unitat.","Presenta una elevada tenacitat.","Presenta una ordenació en dos dimensions dels àtoms constituents del sòlid.","Presenta un ordenament a curt abast."],c:0},
+{q:"La tècnica de difracció de R-X permet conèixer:",o:["La constant reticular.","El pes atòmic.","La composició química del material.","La presència de dislocacions."],c:0},
+{q:"La ley de Bragg se aplica a procesos de:",o:["Difusión","Difracción","Reflexión","Refracción"],c:1},
+{q:"La difracció de raigs X es fa servir per a estudiar les estructures cristal·lines dels sòlids degut a que:",o:["Tenen una energia molt elevada, i per tant poden travessar els sòlids.","Són radiacions electromagnètiques, i per tant no interaccionen amb la matèria cristal·lina.","Les seves longituds d’ona són de l’ordre de magnitud de les distàncies interatòmiques.","La seva elevada freqüència permet anàlisis ràpides."],c:2},
+{q:"El número de coordinació d’un metall BCC és:",o:["8","6","12","Varia segons el metall."],c:0},
+{q:"El factor d’empaquetament atòmic és:",o:["El volum dels àtoms en una cel·la unitat dividit pel volum de la cel·la.","El volum dels àtoms en una cel·la unitat dividit per la constant reticular.","La massa dels àtoms en una cel·la unitat dividit pel volum de la cel·la.","La massa dels àtoms en una cel·la unitat dividit pel volum de la cel·la."],c:0},
+{q:"En cuanto a las estructuras cristalinas más típicas de los metales:",o:["Las redes en las que cristalizan son la cúbica centrada en el cuerpo y la cúbica centrada en las caras.","El factor de empaquetamiento es máximo en la HC y en la CC.","Pertenecen a las celdas de Bravais.","En CC y CCC el valor de la constante reticular es la suma de radios de los átomos de los vértices."],c:2},
+{q:"La cel·la elemental del potassi és cúbica centrada en el cos. La seva massa atòmica és de 39,1 g·mol⁻¹ i la constant reticular val 5,34 Å. NA: 6,023·10²³ àtoms·mol⁻¹. Amb aquestes dades la seva densitat teòrica serà:",o:["851 kg·m⁻³","851 g·m⁻³","1702 kg·m⁻³","1702 g·m⁻³"],c:0},
+{q:"La densitat volumètrica experimental d’un metall és generalment menor que la teòrica degut a:",o:["Que els metalls sempre tenen impureses intersticials.","A la presència de defectes del tipus vacàncies o dislocacions.","Al procés de contracció del material al solidificar.","A errors experimentals."],c:1},
+{q:"La vora de gra es considera:",o:["Que es dona en materials monocristal·lins.","Un defecte superficial on els àtoms tenen menor energia.","La superfície que separa els grans individuals de diferents orientacions cristal·logràfiques en materials policristal·lins.","Un defecte helicoidal que separa estructures cristal·lines amb diferent orientació."],c:2},
+{q:"Els límits de gra cristal·lí són zones:",o:["Amb major compacitat atòmica.","Que faciliten els fenòmens de difusió atòmica.","Amb un ordenament atòmic de llarg abast.","Cap de les anteriors és correcta."],c:1},
+{q:"Els materials en que les seves propietats són independents de la direcció de mesura s’anomen:",o:["Anisotròpics.","Alotròpics.","Isotròpics.","Cuasitròpics."],c:2},
+{q:"Un átomo de Ni, colocado en la red cristalina del Fe, es un átomo:",o:["Vacante.","Substitucional.","Dislocado.","Intersticial."],c:1},
+{q:"L’oxigen i el nitrogen generalment ocupen posicions intersticials en els metalls perquè:",o:["Són gasos.","Tenen un radi atòmic molt petit.","Són insolubles en l’estructura cristal·lina del metall.","No ocupen mai posicions intersticials."],c:1},
+{q:"En un cerámico, dos vacantes de iones de signo opuesto constituyen:",o:["Defecto Frenkel.","Defecto Shottky.","Vacante múltiple.","Altera las condiciones de neutralidad."],c:1},
+{q:"Una solució sòlida substitucional presenta un enllaç:",o:["Iònic o covalent.","Covalent.","Metàl·lic.","Metàl·lic i parcialment covalent/iònic."],c:2},
+{q:"Una solución sólida intersticial presentará una solubilidad:",o:["Siempre parcial.","Siempre total.","Puede ser parcial o total.","Será insoluble."],c:0},
+{q:"Per a que dos elements formin una solució sòlida amb solubilitat total han de ser:",o:["Diferent valència.","Igual estructura cristal·lina.","Diferent electronegativitat.","Totes les anteriors."],c:1},
+{q:"Las reglas de Hume-Rothery son aplicables a:",o:["Difracción de rayos X.","Procesos de difusión.","Solubilidad en soluciones sólidas.","Todos los procesos."],c:2},
+{q:"El coeficient de difusió depèn de:",o:["Volum i pressió.","Temperatura i volum.","Pressió.","Temperatura."],c:3},
+{q:"El coeficient de difusió no depèn de:",o:["L’enllaç químic.","La compacitat de l’estructura cristal·lina.","El temps.","La mida de la substància que difon."],c:2},
+{q:"En un procés de difusió en sòlids en estat no estacionari, el paràmetre que varia amb el temps és:",o:["El coeficient de difusió.","L’energia d’activació.","La temperatura.","Cap dels anteriors."],c:3},
+{q:"Quan en la difusió parlem de gradient de concentracions ens estem referint a:",o:["Canvi de concentració respecte al temps.","Canvi de concentració respecte a l’espai.","Canvi de concentració respecte a la temperatura.","Cap de les respostes anteriors."],c:1},
+{q:"Quin dels següents paràmetres NO forma part de la primera llei de Fick?:",o:["Flux de difusió.","Coeficient de difusió.","Canvi de concentració respecte a la posició.","Canvi de concentració respecte el temps."],c:3},
+{q:"En la difusión en estado estacionario el flujo es proporcional al incremento de:",o:["Concentración","Temperatura","Tiempo","Todo"],c:0},
+{q:"En un proceso de difusión en un sólido los átomos se mueven:",o:["Aleatoriamente.","Por el gradiente de concentración negativo.","Por la diferencia de presión.","Todo."],c:1},
+{q:"Com es veu afectada la velocitat de difusió per la diferència de concentració?:",o:["Com més gran la diferència de concentració, més elevada la velocitat de difusió.","Com més petita la diferència de concentració, més elevada la velocitat de difusió.","Com més gran la diferència de concentració, més petita la velocitat de difusió.","La velocitat de difusió no es veu afectada."],c:0},
+{q:"La difusió intersticial és generalment més ràpida que per vacants degut a que:",o:["La quantitat de llocs intersticials és més gran que la quantitat de vacants.","La difusió per vacants requereix més energia que la difusió intersticial.","Les especies (àtoms) intersticials són més petites que els àtoms substitucionals.","Totes són correctes."],c:3},
+{q:"La major energia d’activació es dona en general per quan la difusió és:",o:["Sustitucional.","Intersticial.","Determinista.","Per la frontera de gra."],c:0},
+{q:"El coeficiente de difusión del nitrógeno en el Hierro CC es respecto al Hierro CCC:",o:["Mayor","Menor","Igual","No depende de la estructura cristalina"],c:0},
+{q:"La difusión está más favorecida en:",o:["En materiales con elevado punto de fusión.","Por vacantes más que por intersticios.","En las estructuras CC más rápido que las CCC.","Por el interior del grano que por el límite de grano."],c:2},
+{q:"De quin dels següents paràmetres no depèn la velocitat de difusió en estat sòlid?:",o:["La temperatura.","Els àtoms (o especies) que es difonen.","El sòlid hoste (el material principal).","La gravetat."],c:3}
+]
+},
+
+tema4:{
+title:"Tema 4 — Solidificació i diagrames d’equilibri",
+desc:"Nucleació, creixement, fases i solidificació.",
+questions:[
+{q:"En la solidificació, el procés de nucleació s'afavoreix:",o:["Sub-refredant respecte a la temperatura normal de fusió.","Afegint partícules sòlides al metall.","Refredant el contenidor.","Totes les anteriors."],c:3},
+{q:"La nucleació heterogènia facilita:",o:["Obtenir una peça amb la mida de gra petit.","Obtenir un material reforçat.","Obtenir una peça tractable tèrmicament.","Obtenir una peça amb la mida de gra gran."],c:0},
+{q:"Senyala l’afirmació correcta:",o:["La nucleació homogènia no necessita subrefredament.","La nucleació homogènia necessita menys subrefredament que la heterogènia.","L’addició de nucleants afavoreix la nucleació homogènia.","L’eliminació de calor cap al líquid dona creixement dendrític."],c:3},
+{q:"Les fronteres de gra presents en un metall policristal·lí s’originen en un procés de:",o:["Deformació elàstica.","De solidificació.","De maclatge.","Cap de les anteriors."],c:1}
+]
+},
+
+tema5:{
+title:"Tema 5 — Propietats dels materials",
+desc:"Propiedades mecánicas, eléctricas y magnéticas.",
+questions:[
+{q:"Si volem un material amb un elevat mòdul elàstic seleccionaries:",o:["Metall.","Ceràmic.","Polímer.","És indiferent."],c:1},
+{q:"Els materials que presenten mòdul elàstic alt tindran:",o:["Alta deformació plàstica.","Baixa rigidesa.","Baixa deformació elàstica.","Cap de les anteriors."],c:2},
+{q:"La zona plàstica es caracteritza por:",o:["Caràcter permanent de la deformació.","Estricció en el material.","Valors del mòdul d’elasticitat menors.","Totes són correctes."],c:0},
+{q:"A partir d’un assaig de tracció, la tenacitat d’un metall es pot avaluar amb les dades de:",o:["L’allargament.","Relació entre la resistència a tracció i l’allargament.","Mòdul elàstic.","L’àrea sota la corba esforços-deformacions."],c:3},
+{q:"En quin assaig de duresa no s’ha de mesurar la mida de l’empremta?",o:["Vickers.","Charpy.","Brinell.","Rockwell."],c:3},
+{q:"Un d’aquests mecanismes NO correspon a un mecanisme d’enduriment mecànic:",o:["Enduriment per solució sòlida.","Enduriment per cicle d’histèresis.","Enduriment per mida de gra.","Enduriment per deformació."],c:1},
+{q:"L’objectiu d’addicionar elements intersticials a un metall és:",o:["Provocar una distorsió de la estructura cristal·lina que modifiqui les seves propietats.","Augmentar la densitat del metall.","Facilitar la deformació del metall.","Els elements intersticials són sempre impureses del metall."],c:0},
+{q:"Assenyala l’afirmació correcte:",o:["Al baixar la temperatura s’activa el moviment de dislocacions.","A major eficàcia del mecanisme de moviment de dislocacions major deformabilitat.","El procés pel qual una dislocació es mou i causa la deformació d’un metall s’anomena maclatge.","Els sistemes CC són els que tenen major deformabilitat."],c:1},
+{q:"Com afecta l’estructura cristal·lina a la deformació plàstica d’un metall:",o:["No afecta.","Quan més densa és l’estructura, més deformabilitat.","Quan més densa és l’estructura, menys deformabilitat.","Només afecta als metalls amb estructura cúbica."],c:1},
+{q:"Quina gran avantatja en front de la temperatura presenten els materials ceràmics?:",o:["Alta resistència mecànica a tracció.","Alta tenacitat.","Gran estabilitat química.","Bon comportament al xoc tèrmic."],c:2},
+{q:"A l’augmentar la temperatura els metalls són:",o:["Més dúctils.","Més fràgils.","Es maclen.","No canvien les propietats mecàniques si tenen enllaç totalment metàl·lic."],c:0},
+{q:"A l’augmentar la temperatura la conductivitat elèctrica d’un material metàl·lic:",o:["Pot augmentar o disminuir depenent del material.","Disminueix.","Augmenta.","És independent de la temperatura."],c:1},
+{q:"Senyala l’afirmació correcta:",o:["A l’augmentar la temperatura augmenta la conductivitat d’un metall al facilitar el moviment dels electrons.","La resistivitat en un metall disminueix amb l’augment de temperatura.","Els elements d’aliatge augmenten la conductivitat d’un metall.","Una deformació plàstica provoca l’augment de la resistivitat."],c:3},
+{q:"Senyala l’afirmació incorrecta:",o:["La resistivitat en un metall depèn de la mobilitat dels portadors de càrrega.","Els elements d’aliatge disminueixen la conductivitat d’un metall.","Una deformació plàstica provoca l’augment de la resistivitat.","A l’augmentar la temperatura millora la conductivitat d’un metall al facilitar el moviment dels electrons."],c:3},
+{q:"Quin tipus d’enllaç predominarà en un material d’elevada conductivitat elèctrica i elevada capacitat de deformació?:",o:["Covalent.","Iònic.","Metàl·lic.","Enllaços secundaris."],c:2},
+{q:"En un material d’enllaç covalent pur:",o:["Hi ha tendència a la separació dels ions quan es posa en dissolució.","Els electrons compartits pertanyen als dos nuclis. No hi ha polaritat.","Els electrons circulen lliurement, afavorint la conducció elèctrica i tèrmica.","La duresa és molt baixa, com ara en els polímers."],c:1},
+{q:"En un semiconductors extrínsec tipus n la conducció a baixes temperatures es deu a:",o:["Electrons.","Fonons.","Electrons i forats.","Ions."],c:0},
+{q:"Els portadors de càrrega en un semiconductor extrínsec tipus p són:",o:["Electrons.","Forats.","Electrons i forats.","Fonons."],c:1},
+{q:"La temperatura a la qual un material ferromagnètic passa a ser paramagnètic s’anomena?",o:["Temperatura d’Ashby.","Temperatura de Peltier.","El comportament ferromagnètic no depèn de la temperatura.","Temperatura de Curie."],c:3},
+{q:"El procés de magnetització en materials ferromagnètics durs es produeix per un mecanisme:",o:["Únicament de rotació de dominis.","Únicament per creixement de dominis.","Primer es dona un creixement de dominis i després una rotació.","Un material ferromagnètic sempre està magnetitzat."],c:2},
+{q:"Un material magnèticament dur es caracteritza per:",o:["Una elevada inducció romanent.","Un baix camp coercitiu.","Una elevada resistivitat elèctrica.","Un gran cicle d’histèresis magnètica."],c:3},
+{q:"Els materials que orienten paral·lelament de forma espontània els dipols magnètics són:",o:["Antiferromagnètics.","Ferrimagnètics.","Paramagnètics.","Ferromagnètics."],c:3},
+{q:"El coeficient de Poisson d’un acer és aproximadament de l’ordre:",o:["0,35","3,5","-0,35","-3,5"],c:0}
+]
+}
+};
+
+BANK.todos = {
+title:"Todos los temas mezclados",
+desc:"Banco completo mezclado aleatoriamente.",
+questions:Object.keys(BANK).flatMap(k => BANK[k].questions)
+};
+
+let activeKey = null;
+let activeQuestions = [];
+let current = 0;
+let answers = [];
+let answered = 0;
+let correct = 0;
+
+const menu = document.getElementById("menu");
+const themeGrid = document.getElementById("themeGrid");
+const quizBox = document.getElementById("quizBox");
+const themeTitle = document.getElementById("themeTitle");
+const score = document.getElementById("score");
+const progress = document.getElementById("progress");
+const quiz = document.getElementById("quiz");
+const prevBtn = document.getElementById("prevBtn");
+const nextBtn = document.getElementById("nextBtn");
+const restartBtn = document.getElementById("restartBtn");
+const menuBtn = document.getElementById("menuBtn");
+
+function shuffle(array){
+  const a = [...array];
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+function buildMenu(){
+  themeGrid.innerHTML = "";
+  Object.keys(BANK).forEach(key=>{
+    const t = BANK[key];
+    const btn = document.createElement("button");
+    btn.className = "theme-btn";
+    btn.innerHTML = `<b>${t.title}</b><span>${t.desc}</span><br><br><span class="small">${t.questions.length} preguntes</span>`;
+    btn.onclick = () => startQuiz(key);
+    themeGrid.appendChild(btn);
+  });
+}
+
+function startQuiz(key){
+  activeKey = key;
+  activeQuestions = shuffle(BANK[key].questions);
+  current = 0;
+  answers = Array(activeQuestions.length).fill(null);
+  answered = 0;
+  correct = 0;
+  menu.classList.add("hidden");
+  quizBox.classList.remove("hidden");
+  themeTitle.textContent = BANK[key].title;
+  renderQuestion();
+}
+
+function updateScore(){
+  score.textContent = `Puntuación: ${correct}/${answered} respondidas correctamente`;
+  progress.textContent = `Pregunta ${current + 1} de ${activeQuestions.length}`;
+}
+
+function renderQuestion(){
+  quiz.innerHTML = "";
+  updateScore();
+
+  const item = activeQuestions[current];
+  const selected = answers[current];
+
+  const card = document.createElement("div");
+  card.className = "card";
+
+  const q = document.createElement("div");
+  q.className = "q";
+  q.textContent = `${current + 1}. ${item.q}`;
+  card.appendChild(q);
+
+  const fb = document.createElement("div");
+  fb.className = "feedback";
+
+  item.o.forEach((txt,i)=>{
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.textContent = txt;
+
+    if(selected !== null){
+      b.disabled = true;
+      if(i === item.c) b.classList.add("correct");
+      if(i === selected && selected !== item.c) b.classList.add("wrong");
+    }
+
+    b.onclick = () => {
+      if(answers[current] !== null) return;
+      answers[current] = i;
+      answered++;
+      if(i === item.c) correct++;
+      renderQuestion();
+    };
+
+    card.appendChild(b);
+  });
+
+  if(selected !== null){
+    if(selected === item.c){
+      fb.textContent = "Correcta ✅";
+      fb.style.color = "#22c55e";
+    }else{
+      fb.textContent = "Incorrecta ❌. Correcta: " + item.o[item.c];
+      fb.style.color = "#ef4444";
+    }
+    card.appendChild(fb);
+  }
+
+  quiz.appendChild(card);
+
+  prevBtn.disabled = current === 0;
+  nextBtn.textContent = current === activeQuestions.length - 1 ? "Ver resultado →" : "Siguiente →";
+}
+
+function showResult(){
+  quiz.innerHTML = `
+    <div class="card">
+      <div class="result">Resultado final: ${correct}/${answered}</div>
+      <p class="small">Total de preguntas del tema: ${activeQuestions.length}</p>
+      <p class="small">Para practicar de nuevo con otro orden, pulsa “Reiniciar tema”.</p>
+    </div>
+  `;
+  progress.textContent = "Cuestionario terminado";
+  prevBtn.disabled = false;
+  nextBtn.disabled = true;
+}
+
+prevBtn.onclick = () => {
+  if(current > 0){
+    current--;
+    renderQuestion();
+  }
+};
+
+nextBtn.onclick = () => {
+  if(current < activeQuestions.length - 1){
+    current++;
+    renderQuestion();
+  }else{
+    showResult();
+  }
+};
+
+restartBtn.onclick = () => {
+  if(activeKey) startQuiz(activeKey);
+};
+
+menuBtn.onclick = () => {
+  quizBox.classList.add("hidden");
+  menu.classList.remove("hidden");
+};
+
+buildMenu();
+</script>
+</body>
+</html><script>
+var BANK = {
+tema1:{
+title:"Tema 1 — Introducció a la Ciència i Enginyeria de Materials",
+desc:"Conceptos generales: estructura, propiedades, procesado y selección.",
+questions:[
+{q:"La Ciència i Enginyeria dels Materials tracta de relacionar propietats – estructura i:",o:["Duresa.","Processament.","Naturalesa química.","Cap opció és correcta."],c:1},
+{q:"Las propiedades de un material dependen de:",o:["La microestructura y del modo de fabricación utilizado.","La microestructura que tenga.","Los procesos empleados en su fabricación.","Otras propiedades que posea."],c:0},
+{q:"Marca la frase incorrecta:",o:["El cost és una propietat intrínseca del material.","La resistència d’un material depèn del procés de fabricació.","El procés de fabricació pot variar la microestructura d’un material.","Les propietats venen condicionades per la microestructura."],c:0}
+]
+},
+
+tema2:{
+title:"Tema 2 — Tipus de materials",
+desc:"Metalls, ceràmics, polímers, compostos i aliatges.",
+questions:[
+{q:"Un material compòsit és:",o:["Un aliatge.","El que està constituït per materials heterogenis.","El que al patir una deformació elàstica longitudinal no experimenta canvis en les dimensions laterals.","El que està format per diferents materials o elements components que, conjuntament, aconsegueixen unes prestacions superiors a les de qualsevol d’ells."],c:3},
+{q:"Els llautons:",o:["Són aliatges de coure amb zenc.","Són aliatges de coure i estany.","Són aliatges base ferro de baixa resistència.","Son aliatges lleugers."],c:0},
+{q:"Els bronzes:",o:["Son aleaciones base hierro.","Forman un subgrupo de aleaciones de cobre.","Son materiales de baja resistencia a la corrosión.","Son aleaciones ligeras."],c:1},
+{q:"Pel que fa al titani, és cert que:",o:["Fon a menor temperatura que l’alumini.","No presenta al·lotropia.","És menys dens que el magnesi.","És biocompatible."],c:3},
+{q:"Els aliatges d’alumini es fan servir per:",o:["La seva baixa densitat.","La seva elevada resistència específica.","La seva bona resistència a la corrosió.","Totes són correctes."],c:3},
+{q:"És un exemple de material basat en el carboni:",o:["argila","acer","quars","grafè"],c:3},
+{q:"La fibra de vidre és un material:",o:["Ceràmic.","Metàl·lic.","Polimèric.","Compòsit."],c:3},
+{q:"Quina família de materials presenta major duresa?",o:["Ceràmics.","Metalls.","Polímers.","Compostos de matriu polimèrica."],c:0},
+{q:"Pel que fa a les ceràmiques, indiqueu l’opció correcta:",o:["Les seves propietats mecàniques no depenen del grau de porositat.","Són adequades per ser sotmeses a esforços de compressió.","Són dúctils.","Tenen molt bona tenacitat en comparació amb els metalls."],c:1},
+{q:"Les ceràmiques tecnològiques generalment són materials:",o:["De baixa temperatura de fusió, però dures.","Dures i d’alta temperatura de fusió.","D’alta resistència mecànica a tracció.","Cap de les anteriors."],c:1},
+{q:"Quin dels següents atributs NO és de les ceràmiques?:",o:["Enllaç covalent i/o iònic.","Materials sempre cristal·lins.","Baixa ductilitat.","Temperatura de fusió elevada."],c:1},
+{q:"La fragilitat en les ceràmiques és deguda a:",o:["Al tipus d’enllaç entre àtoms o ions.","Al seu baix Mòdul de Young.","Les ceràmiques no són fràgils, son tenaces.","Als electrons lliures dels no metalls de la seva composició."],c:0},
+{q:"Los materiales amorfos:",o:["Presentan orden de corto y largo alcance.","Presentan orden de largo alcance y no presentan orden de corto alcance.","Presentan orden de corto alcance y no presentan orden de largo alcance.","Presentan orden o no."],c:2},
+{q:"La baja densidad de los plásticos es debida a:",o:["La direccionalidad y discreción de los enlaces covalentes.","La baja resistencia mecánica.","La baja masa atómica de los elementos que los forman.","La primera y la tercera de las anteriores."],c:3},
+{q:"La deformació plàstica en els polímers termoplàstics es deu a:",o:["A la ruptura dels enllaços covalents i lliscament entre cadenes.","A la ruptura dels enllaços de Van der Waals i lliscament entre cadenes.","A la ruptura dels ponts d’unió d’àtoms de sofre i lliscament entre cadenes.","Els termoplàstics són materials rígids i no experimenten deformació plàstica."],c:1},
+{q:"Un polímer termostable és aquell que:",o:["S’estova quan s’escalfa.","És reciclable.","Es degrada quan s’escalfa.","Té cadenes enllaçades per forces de Van de Waals."],c:2},
+{q:"La diferencia entre polímero termoplástico y termoestable radica en:",o:["Los segundos son más blandos que los primeros.","Los primeros son reciclables y los segundos no.","Los dos se ablandan al calentarlos, pero los termoplásticos precisa mayor temperatura.","Los termoplásticos tienen mayor grado de cristalinidad."],c:1},
+{q:"De los siguientes materiales indica cual es difícilmente reciclable:",o:["Polímero termoplástico.","Polímero termostable.","Metal puro.","Aleación metálica."],c:1},
+{q:"Direm que un polímer és cristal·lí quan presenta:",o:["Els polímers són sempre amorfes.","Un ordenament dels àtoms a llarg abast.","Empaquetament ordenat de les cadenes polimèriques.","Cel·les amb simetria."],c:2},
+{q:"La densidad de los polímeros:",o:["Disminuye con el empaquetamiento de cadenas.","Aumenta al disminuir el desorden.","No depende del ordenamiento de cadenas.","Aumenta con la ramificación de las cadenas."],c:1},
+{q:"Los elastómeros son materiales que se pueden deformar fácilmente de forma elástica, gracias a:",o:["Un elevado módulo elástico.","Su estructura en forma de cadenas unidas por enlaces de Van der Waals.","Su estructura en forma de cadenas unidas por puentes de unión.","Su estructura en forma de cadenas unidas por enlaces por puente de hidrógeno."],c:2},
+{q:"Els biopolimers són:",o:["Polimers biocompatibles.","Polimers obtinguts de la biomassa.","Polimers biodegradables.","Totes són correctes."],c:1},
+{q:"Señala las propiedades que corresponden al aluminio: 1) frágil, 2) opaco, 3) deformable, 4) resistente a corrosión",o:["1, 3","1, 2, 3","2, 3, 4","1, 2, 3, 4"],c:2},
+{q:"¿Qué familia de materiales presenta mayores resistencias a tracción?:",o:["Cerámicos.","Polímeros.","Metales.","Compuestos de matriz polimérica."],c:2}
+]
+},
+
+tema3:{
+title:"Tema 3 — Estructura cristal·lina, defectes i difusió",
+desc:"Cristalografía, defectos, al·lotropia, difracción y difusión.",
+questions:[
+{q:"Senyala quin d’aquests defectes és linear:",o:["Dislocació.","Impuresa.","Vacant.","Macla."],c:0},
+{q:"Les dislocacions: (marqueu la resposta incorrecta)",o:["Son defectes volumètrics de la xarxa cristal·lina.","Son defectes que es desplacen quan el material és sotmés a esforços.","Son la clau per explicar la deformació plàstica dels metalls.","Son de escala atòmica."],c:0},
+{q:"L’existència de dislocacions afecta a:",o:["Propietats mecàniques.","Temperatura de fusió.","A la rugositat superficial.","No afecta a cap propietat del material."],c:0},
+{q:"Els elements d’aliatge:",o:["Distorsionen la xarxa cristal·lina.","S’afegeixen per eliminar defectes puntuals.","Han de complir les regles de Hume-Rothery.","Sempre son metàl·lics."],c:0},
+{q:"Un material es al·lotròpic quan:",o:["Té els àtoms distribuïts de forma aleatòria.","Té un cert nombre de neutrons al nucli dels seus àtoms, que pot variar.","Les propietats no depenen de la direcció de mesura.","Té diferents estructures cristal·lines estables a diferents temperatures."],c:3},
+{q:"Les varietats al·lotròpiques difereixen en:",o:["Número atòmic.","Massa atòmica.","Estructura cristal·lina.","Mida dels àtoms."],c:2},
+{q:"Els sòlids monocristal·lins:",o:["Són aquells en que l'estructura cristal·lina s'estén sense interrupcions al llarg de tot el sòlid.","Ho són la majoria dels metalls.","Són aquells constituïts per un únic tipus d'àtoms.","No presenten un ordre cristal·lí."],c:0},
+{q:"Un ceràmic cristal·lí:",o:["Presenta una retícula espacial constituïda per la repetició de la cel·la unitat.","Presenta una elevada tenacitat.","Presenta una ordenació en dos dimensions dels àtoms constituents del sòlid.","Presenta un ordenament a curt abast."],c:0},
+{q:"La tècnica de difracció de R-X permet conèixer:",o:["La constant reticular.","El pes atòmic.","La composició química del material.","La presència de dislocacions."],c:0},
+{q:"La ley de Bragg se aplica a procesos de:",o:["Difusión","Difracción","Reflexión","Refracción"],c:1},
+{q:"La difracció de raigs X es fa servir per a estudiar les estructures cristal·lines dels sòlids degut a que:",o:["Tenen una energia molt elevada, i per tant poden travessar els sòlids.","Són radiacions electromagnètiques, i per tant no interaccionen amb la matèria cristal·lina.","Les seves longituds d’ona són de l’ordre de magnitud de les distàncies interatòmiques.","La seva elevada freqüència permet anàlisis ràpides."],c:2},
+{q:"El número de coordinació d’un metall BCC és:",o:["8","6","12","Varia segons el metall."],c:0},
+{q:"El factor d’empaquetament atòmic és:",o:["El volum dels àtoms en una cel·la unitat dividit pel volum de la cel·la.","El volum dels àtoms en una cel·la unitat dividit per la constant reticular.","La massa dels àtoms en una cel·la unitat dividit pel volum de la cel·la.","La massa dels àtoms en una cel·la unitat dividit pel volum de la cel·la."],c:0},
+{q:"En cuanto a las estructuras cristalinas más típicas de los metales:",o:["Las redes en las que cristalizan son la cúbica centrada en el cuerpo y la cúbica centrada en las caras.","El factor de empaquetamiento es máximo en la HC y en la CC.","Pertenecen a las celdas de Bravais.","En CC y CCC el valor de la constante reticular es la suma de radios de los átomos de los vértices."],c:2},
+{q:"La cel·la elemental del potassi és cúbica centrada en el cos. La seva massa atòmica és de 39,1 g·mol⁻¹ i la constant reticular val 5,34 Å. NA: 6,023·10²³ àtoms·mol⁻¹. Amb aquestes dades la seva densitat teòrica serà:",o:["851 kg·m⁻³","851 g·m⁻³","1702 kg·m⁻³","1702 g·m⁻³"],c:0},
+{q:"La densitat volumètrica experimental d’un metall és generalment menor que la teòrica degut a:",o:["Que els metalls sempre tenen impureses intersticials.","A la presència de defectes del tipus vacàncies o dislocacions.","Al procés de contracció del material al solidificar.","A errors experimentals."],c:1},
+{q:"La vora de gra es considera:",o:["Que es dona en materials monocristal·lins.","Un defecte superficial on els àtoms tenen menor energia.","La superfície que separa els grans individuals de diferents orientacions cristal·logràfiques en materials policristal·lins.","Un defecte helicoidal que separa estructures cristal·lines amb diferent orientació."],c:2},
+{q:"Els límits de gra cristal·lí són zones:",o:["Amb major compacitat atòmica.","Que faciliten els fenòmens de difusió atòmica.","Amb un ordenament atòmic de llarg abast.","Cap de les anteriors és correcta."],c:1},
+{q:"Els materials en que les seves propietats són independents de la direcció de mesura s’anomen:",o:["Anisotròpics.","Alotròpics.","Isotròpics.","Cuasitròpics."],c:2},
+{q:"Un átomo de Ni, colocado en la red cristalina del Fe, es un átomo:",o:["Vacante.","Substitucional.","Dislocado.","Intersticial."],c:1},
+{q:"L’oxigen i el nitrogen generalment ocupen posicions intersticials en els metalls perquè:",o:["Són gasos.","Tenen un radi atòmic molt petit.","Són insolubles en l’estructura cristal·lina del metall.","No ocupen mai posicions intersticials."],c:1},
+{q:"En un cerámico, dos vacantes de iones de signo opuesto constituyen:",o:["Defecto Frenkel.","Defecto Shottky.","Vacante múltiple.","Altera las condiciones de neutralidad."],c:1},
+{q:"Una solució sòlida substitucional presenta un enllaç:",o:["Iònic o covalent.","Covalent.","Metàl·lic.","Metàl·lic i parcialment covalent/iònic."],c:2},
+{q:"Una solución sólida intersticial presentará una solubilidad:",o:["Siempre parcial.","Siempre total.","Puede ser parcial o total.","Será insoluble."],c:0},
+{q:"Per a que dos elements formin una solució sòlida amb solubilitat total han de ser:",o:["Diferent valència.","Igual estructura cristal·lina.","Diferent electronegativitat.","Totes les anteriors."],c:1},
+{q:"Las reglas de Hume-Rothery son aplicables a:",o:["Difracción de rayos X.","Procesos de difusión.","Solubilidad en soluciones sólidas.","Todos los procesos."],c:2},
+{q:"El coeficient de difusió depèn de:",o:["Volum i pressió.","Temperatura i volum.","Pressió.","Temperatura."],c:3},
+{q:"El coeficient de difusió no depèn de:",o:["L’enllaç químic.","La compacitat de l’estructura cristal·lina.","El temps.","La mida de la substància que difon."],c:2},
+{q:"En un procés de difusió en sòlids en estat no estacionari, el paràmetre que varia amb el temps és:",o:["El coeficient de difusió.","L’energia d’activació.","La temperatura.","Cap dels anteriors."],c:3},
+{q:"Quan en la difusió parlem de gradient de concentracions ens estem referint a:",o:["Canvi de concentració respecte al temps.","Canvi de concentració respecte a l’espai.","Canvi de concentració respecte a la temperatura.","Cap de les respostes anteriors."],c:1},
+{q:"Quin dels següents paràmetres NO forma part de la primera llei de Fick?:",o:["Flux de difusió.","Coeficient de difusió.","Canvi de concentració respecte a la posició.","Canvi de concentració respecte el temps."],c:3},
+{q:"En la difusión en estado estacionario el flujo es proporcional al incremento de:",o:["Concentración","Temperatura","Tiempo","Todo"],c:0},
+{q:"En un proceso de difusión en un sólido los átomos se mueven:",o:["Aleatoriamente.","Por el gradiente de concentración negativo.","Por la diferencia de presión.","Todo."],c:1},
+{q:"Com es veu afectada la velocitat de difusió per la diferència de concentració?:",o:["Com més gran la diferència de concentració, més elevada la velocitat de difusió.","Com més petita la diferència de concentració, més elevada la velocitat de difusió.","Com més gran la diferència de concentració, més petita la velocitat de difusió.","La velocitat de difusió no es veu afectada."],c:0},
+{q:"La difusió intersticial és generalment més ràpida que per vacants degut a que:",o:["La quantitat de llocs intersticials és més gran que la quantitat de vacants.","La difusió per vacants requereix més energia que la difusió intersticial.","Les especies (àtoms) intersticials són més petites que els àtoms substitucionals.","Totes són correctes."],c:3},
+{q:"La major energia d’activació es dona en general per quan la difusió és:",o:["Sustitucional.","Intersticial.","Determinista.","Per la frontera de gra."],c:0},
+{q:"El coeficiente de difusión del nitrógeno en el Hierro CC es respecto al Hierro CCC:",o:["Mayor","Menor","Igual","No depende de la estructura cristalina"],c:0},
+{q:"La difusión está más favorecida en:",o:["En materiales con elevado punto de fusión.","Por vacantes más que por intersticios.","En las estructuras CC más rápido que las CCC.","Por el interior del grano que por el límite de grano."],c:2},
+{q:"De quin dels següents paràmetres no depèn la velocitat de difusió en estat sòlid?:",o:["La temperatura.","Els àtoms (o especies) que es difonen.","El sòlid hoste (el material principal).","La gravetat."],c:3}
+]
+},
+
+tema4:{
+title:"Tema 4 — Solidificació i diagrames d’equilibri",
+desc:"Nucleació, creixement, fases i solidificació.",
+questions:[
+{q:"En la solidificació, el procés de nucleació s'afavoreix:",o:["Sub-refredant respecte a la temperatura normal de fusió.","Afegint partícules sòlides al metall.","Refredant el contenidor.","Totes les anteriors."],c:3},
+{q:"La nucleació heterogènia facilita:",o:["Obtenir una peça amb la mida de gra petit.","Obtenir un material reforçat.","Obtenir una peça tractable tèrmicament.","Obtenir una peça amb la mida de gra gran."],c:0},
+{q:"Senyala l’afirmació correcta:",o:["La nucleació homogènia no necessita subrefredament.","La nucleació homogènia necessita menys subrefredament que la heterogènia.","L’addició de nucleants afavoreix la nucleació homogènia.","L’eliminació de calor cap al líquid dona creixement dendrític."],c:3},
+{q:"Les fronteres de gra presents en un metall policristal·lí s’originen en un procés de:",o:["Deformació elàstica.","De solidificació.","De maclatge.","Cap de les anteriors."],c:1}
+]
+},
+
+tema5:{
+title:"Tema 5 — Propietats dels materials",
+desc:"Propiedades mecánicas, eléctricas y magnéticas.",
+questions:[
+{q:"Si volem un material amb un elevat mòdul elàstic seleccionaries:",o:["Metall.","Ceràmic.","Polímer.","És indiferent."],c:1},
+{q:"Els materials que presenten mòdul elàstic alt tindran:",o:["Alta deformació plàstica.","Baixa rigidesa.","Baixa deformació elàstica.","Cap de les anteriors."],c:2},
+{q:"La zona plàstica es caracteritza por:",o:["Caràcter permanent de la deformació.","Estricció en el material.","Valors del mòdul d’elasticitat menors.","Totes són correctes."],c:0},
+{q:"A partir d’un assaig de tracció, la tenacitat d’un metall es pot avaluar amb les dades de:",o:["L’allargament.","Relació entre la resistència a tracció i l’allargament.","Mòdul elàstic.","L’àrea sota la corba esforços-deformacions."],c:3},
+{q:"En quin assaig de duresa no s’ha de mesurar la mida de l’empremta?",o:["Vickers.","Charpy.","Brinell.","Rockwell."],c:3},
+{q:"Un d’aquests mecanismes NO correspon a un mecanisme d’enduriment mecànic:",o:["Enduriment per solució sòlida.","Enduriment per cicle d’histèresis.","Enduriment per mida de gra.","Enduriment per deformació."],c:1},
+{q:"L’objectiu d’addicionar elements intersticials a un metall és:",o:["Provocar una distorsió de la estructura cristal·lina que modifiqui les seves propietats.","Augmentar la densitat del metall.","Facilitar la deformació del metall.","Els elements intersticials són sempre impureses del metall."],c:0},
+{q:"Assenyala l’afirmació correcte:",o:["Al baixar la temperatura s’activa el moviment de dislocacions.","A major eficàcia del mecanisme de moviment de dislocacions major deformabilitat.","El procés pel qual una dislocació es mou i causa la deformació d’un metall s’anomena maclatge.","Els sistemes CC són els que tenen major deformabilitat."],c:1},
+{q:"Com afecta l’estructura cristal·lina a la deformació plàstica d’un metall:",o:["No afecta.","Quan més densa és l’estructura, més deformabilitat.","Quan més densa és l’estructura, menys deformabilitat.","Només afecta als metalls amb estructura cúbica."],c:1},
+{q:"Quina gran avantatja en front de la temperatura presenten els materials ceràmics?:",o:["Alta resistència mecànica a tracció.","Alta tenacitat.","Gran estabilitat química.","Bon comportament al xoc tèrmic."],c:2},
+{q:"A l’augmentar la temperatura els metalls són:",o:["Més dúctils.","Més fràgils.","Es maclen.","No canvien les propietats mecàniques si tenen enllaç totalment metàl·lic."],c:0},
+{q:"A l’augmentar la temperatura la conductivitat elèctrica d’un material metàl·lic:",o:["Pot augmentar o disminuir depenent del material.","Disminueix.","Augmenta.","És independent de la temperatura."],c:1},
+{q:"Senyala l’afirmació correcta:",o:["A l’augmentar la temperatura augmenta la conductivitat d’un metall al facilitar el moviment dels electrons.","La resistivitat en un metall disminueix amb l’augment de temperatura.","Els elements d’aliatge augmenten la conductivitat d’un metall.","Una deformació plàstica provoca l’augment de la resistivitat."],c:3},
+{q:"Senyala l’afirmació incorrecta:",o:["La resistivitat en un metall depèn de la mobilitat dels portadors de càrrega.","Els elements d’aliatge disminueixen la conductivitat d’un metall.","Una deformació plàstica provoca l’augment de la resistivitat.","A l’augmentar la temperatura millora la conductivitat d’un metall al facilitar el moviment dels electrons."],c:3},
+{q:"Quin tipus d’enllaç predominarà en un material d’elevada conductivitat elèctrica i elevada capacitat de deformació?:",o:["Covalent.","Iònic.","Metàl·lic.","Enllaços secundaris."],c:2},
+{q:"En un material d’enllaç covalent pur:",o:["Hi ha tendència a la separació dels ions quan es posa en dissolució.","Els electrons compartits pertanyen als dos nuclis. No hi ha polaritat.","Els electrons circulen lliurement, afavorint la conducció elèctrica i tèrmica.","La duresa és molt baixa, com ara en els polímers."],c:1},
+{q:"En un semiconductors extrínsec tipus n la conducció a baixes temperatures es deu a:",o:["Electrons.","Fonons.","Electrons i forats.","Ions."],c:0},
+{q:"Els portadors de càrrega en un semiconductor extrínsec tipus p són:",o:["Electrons.","Forats.","Electrons i forats.","Fonons."],c:1},
+{q:"La temperatura a la qual un material ferromagnètic passa a ser paramagnètic s’anomena?",o:["Temperatura d’Ashby.","Temperatura de Peltier.","El comportament ferromagnètic no depèn de la temperatura.","Temperatura de Curie."],c:3},
+{q:"El procés de magnetització en materials ferromagnètics durs es produeix per un mecanisme:",o:["Únicament de rotació de dominis.","Únicament per creixement de dominis.","Primer es dona un creixement de dominis i després una rotació.","Un material ferromagnètic sempre està magnetitzat."],c:2},
+{q:"Un material magnèticament dur es caracteritza per:",o:["Una elevada inducció romanent.","Un baix camp coercitiu.","Una elevada resistivitat elèctrica.","Un gran cicle d’histèresis magnètica."],c:3},
+{q:"Els materials que orienten paral·lelament de forma espontània els dipols magnètics són:",o:["Antiferromagnètics.","Ferrimagnètics.","Paramagnètics.","Ferromagnètics."],c:3},
+{q:"El coeficient de Poisson d’un acer és aproximadament de l’ordre:",o:["0,35","3,5","-0,35","-3,5"],c:0}
+]
+}
+};
+
+BANK.todos = {
+  title:"Todos los temas mezclados",
+  desc:"Banco completo mezclado aleatoriamente.",
+  questions:[]
+};
+
+for(var bankKey in BANK){
+  if(bankKey !== "todos" && BANK.hasOwnProperty(bankKey)){
+    for(var qIndex = 0; qIndex < BANK[bankKey].questions.length; qIndex++){
+      BANK.todos.questions.push(BANK[bankKey].questions[qIndex]);
+    }
+  }
+}
+
+var activeKey = null;
+var activeQuestions = [];
+var current = 0;
+var answers = [];
+var answered = 0;
+var correct = 0;
+
+var menu = document.getElementById("menu");
+var themeGrid = document.getElementById("themeGrid");
+var quizBox = document.getElementById("quizBox");
+var themeTitle = document.getElementById("themeTitle");
+var score = document.getElementById("score");
+var progress = document.getElementById("progress");
+var quiz = document.getElementById("quiz");
+var prevBtn = document.getElementById("prevBtn");
+var nextBtn = document.getElementById("nextBtn");
+var restartBtn = document.getElementById("restartBtn");
+var menuBtn = document.getElementById("menuBtn");
+
+function shuffle(array){
+  var a = array.slice();
+  for(var i = a.length - 1; i > 0; i--){
+    var j = Math.floor(Math.random() * (i + 1));
+    var temp = a[i];
+    a[i] = a[j];
+    a[j] = temp;
+  }
+  return a;
+}
+
+function addClass(el, className){
+  if(el.classList){
+    el.classList.add(className);
+  }else{
+    el.className += " " + className;
+  }
+}
+
+function removeClass(el, className){
+  if(el.classList){
+    el.classList.remove(className);
+  }else{
+    el.className = el.className.replace(className, "");
+  }
+}
+
+function buildMenu(){
+  themeGrid.innerHTML = "";
+
+  var order = ["tema1","tema2","tema3","tema4","tema5","todos"];
+
+  for(var i = 0; i < order.length; i++){
+    var key = order[i];
+    var t = BANK[key];
+
+    var btn = document.createElement("button");
+    btn.className = "theme-btn";
+    btn.setAttribute("type","button");
+
+    var title = document.createElement("b");
+    title.appendChild(document.createTextNode(t.title));
+
+    var desc = document.createElement("span");
+    desc.appendChild(document.createTextNode(t.desc));
+
+    var count = document.createElement("span");
+    count.className = "small";
+    count.appendChild(document.createTextNode(t.questions.length + " preguntes"));
+
+    btn.appendChild(title);
+    btn.appendChild(desc);
+    btn.appendChild(document.createElement("br"));
+    btn.appendChild(document.createElement("br"));
+    btn.appendChild(count);
+
+    btn.onclick = (function(savedKey){
+      return function(){
+        startQuiz(savedKey);
+      };
+    })(key);
+
+    themeGrid.appendChild(btn);
+  }
+}
+
+function startQuiz(key){
+  activeKey = key;
+  activeQuestions = shuffle(BANK[key].questions);
+  current = 0;
+  answers = [];
+
+  for(var i = 0; i < activeQuestions.length; i++){
+    answers.push(null);
+  }
+
+  answered = 0;
+  correct = 0;
+
+  addClass(menu,"hidden");
+  removeClass(quizBox,"hidden");
+
+  themeTitle.innerHTML = "";
+  themeTitle.appendChild(document.createTextNode(BANK[key].title));
+
+  renderQuestion();
+}
+
+function updateScore(){
+  score.innerHTML = "";
+  score.appendChild(document.createTextNode("Puntuación: " + correct + "/" + answered + " respondidas correctamente"));
+
+  progress.innerHTML = "";
+  progress.appendChild(document.createTextNode("Pregunta " + (current + 1) + " de " + activeQuestions.length));
+}
+
+function renderQuestion(){
+  quiz.innerHTML = "";
+  updateScore();
+
+  var item = activeQuestions[current];
+  var selected = answers[current];
+
+  var card = document.createElement("div");
+  card.className = "card";
+
+  var q = document.createElement("div");
+  q.className = "q";
+  q.appendChild(document.createTextNode((current + 1) + ". " + item.q));
+  card.appendChild(q);
+
+  var fb = document.createElement("div");
+  fb.className = "feedback";
+
+  for(var i = 0; i < item.o.length; i++){
+    var b = document.createElement("button");
+    b.className = "opt";
+    b.setAttribute("type","button");
+    b.appendChild(document.createTextNode(item.o[i]));
+
+    if(selected !== null){
+      b.disabled = true;
+
+      if(i === item.c){
+        addClass(b,"correct");
+      }
+
+      if(i === selected && selected !== item.c){
+        addClass(b,"wrong");
+      }
+    }
+
+    b.onclick = (function(savedIndex){
+      return function(){
+        if(answers[current] !== null) return;
+
+        answers[current] = savedIndex;
+        answered++;
+
+        if(savedIndex === item.c){
+          correct++;
+        }
+
+        renderQuestion();
+      };
+    })(i);
+
+    card.appendChild(b);
+  }
+
+  if(selected !== null){
+    if(selected === item.c){
+      fb.appendChild(document.createTextNode("Correcta ✅"));
+      fb.style.color = "#22c55e";
+    }else{
+      fb.appendChild(document.createTextNode("Incorrecta ❌. Correcta: " + item.o[item.c]));
+      fb.style.color = "#ef4444";
+    }
+
+    card.appendChild(fb);
+  }
+
+  quiz.appendChild(card);
+
+  prevBtn.disabled = current === 0;
+
+  if(current === activeQuestions.length - 1){
+    nextBtn.innerHTML = "Ver resultado →";
+  }else{
+    nextBtn.innerHTML = "Siguiente →";
+  }
+
+  nextBtn.disabled = false;
+}
+
+function showResult(){
+  quiz.innerHTML = "";
+
+  var card = document.createElement("div");
+  card.className = "card";
+
+  var result = document.createElement("div");
+  result.className = "result";
+  result.appendChild(document.createTextNode("Resultado final: " + correct + "/" + answered));
+
+  var p1 = document.createElement("p");
+  p1.className = "small";
+  p1.appendChild(document.createTextNode("Total de preguntas del tema: " + activeQuestions.length));
+
+  var p2 = document.createElement("p");
+  p2.className = "small";
+  p2.appendChild(document.createTextNode("Para practicar de nuevo con otro orden, pulsa Reiniciar tema."));
+
+  card.appendChild(result);
+  card.appendChild(p1);
+  card.appendChild(p2);
+
+  quiz.appendChild(card);
+
+  progress.innerHTML = "";
+  progress.appendChild(document.createTextNode("Cuestionario terminado"));
+
+  prevBtn.disabled = false;
+  nextBtn.disabled = true;
+}
+
+prevBtn.onclick = function(){
+  if(current > 0){
+    current--;
+    renderQuestion();
+  }
+};
+
+nextBtn.onclick = function(){
+  if(current < activeQuestions.length - 1){
+    current++;
+    renderQuestion();
+  }else{
+    showResult();
+  }
+};
+
+restartBtn.onclick = function(){
+  if(activeKey){
+    startQuiz(activeKey);
+  }
+};
+
+menuBtn.onclick = function(){
+  addClass(quizBox,"hidden");
+  removeClass(menu,"hidden");
+};
+
+window.onload = function(){
+  buildMenu();
+};
+</script>
